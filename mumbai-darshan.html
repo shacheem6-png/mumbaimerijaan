@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book the Mumbai Darshan Tour — Mumbai Meri Jaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button { font: inherit; border: none; background: none; cursor: pointer; }
+  :root {
+    --navy:        #16223F;
+    --navy-deep:   #0E1830;
+    --sea:         #1E3A5F;
+    --sand:        #F3E6C8;
+    --sand-deep:   #E8D6A8;
+    --coral:       #E8552E;
+    --coral-deep:  #C7431F;
+    --gold:        #E8A33D;
+    --cream:       #FBF6EA;
+    --ink:         #16223F;
+    --ink-soft:    #5A6482;
+    --success:     #3E7A4F;
+
+    --font-display: 'Baloo 2', sans-serif;
+    --font-body:    'Work Sans', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 16px; --sp-4: 24px;
+    --sp-5: 32px; --sp-6: 48px; --sp-7: 72px; --sp-8: 104px;
+
+    --radius: 8px;
+    --radius-lg: 18px;
+    --content-width: 1120px;
+  }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+  .wrap { max-width: var(--content-width); margin: 0 auto; padding: 0 var(--sp-5); }
+
+  .necklace-rule {
+    width: 100%;
+    height: 10px;
+    background-image: radial-gradient(circle, var(--gold) 2.5px, transparent 2.6px);
+    background-size: 22px 10px;
+    background-repeat: repeat-x;
+    background-position: center;
+    opacity: 0.85;
+  }
+  .topnav { position: sticky; top: 0; z-index: 40; background: var(--navy); color: var(--cream); }
+
+  .topnav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sp-3) var(--sp-5); max-width: var(--content-width); margin: 0 auto;
+    flex-wrap: wrap; gap: var(--sp-3);
+  }
+
+  .brand { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; }
+  .brand span { color: var(--coral); }
+  .brand small {
+    display: block; font-family: var(--font-mono); font-weight: 400; font-size: 0.62rem;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: -2px;
+  }
+
+  .nav-links { display: flex; gap: var(--sp-4); font-size: 0.9rem; font-weight: 500; }
+
+  .nav-links a { position: relative; padding-bottom: 3px; opacity: 0.9; transition: opacity 0.15s ease; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+    background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform 0.2s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--cream);
+    text-align: center;
+    padding: var(--sp-7) var(--sp-5) var(--sp-6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: ""; position: absolute; top: -40%; left: -10%; width: 480px; height: 480px;
+    background: radial-gradient(circle, rgba(232,163,61,0.18) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: var(--sp-3);
+  }
+
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08;
+  }
+
+  .hero h1 .accent { color: var(--coral); }
+
+  .hero p.tagline {
+    max-width: 46ch; margin: var(--sp-4) auto 0; font-size: 1.05rem; color: rgba(251,246,234,0.82);
+  }
+
+  .pickup-badge {
+    display: inline-flex; align-items: center; gap: var(--sp-2);
+    margin-top: var(--sp-5);
+    background: rgba(251,246,234,0.1);
+    border: 1px solid rgba(251,246,234,0.25);
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--sand);
+  }
+
+  .pickup-badge strong { color: var(--gold); }
+  .section-heading { text-align: center; margin-bottom: var(--sp-6); }
+
+  .section-heading .kicker {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--coral-deep); margin-bottom: var(--sp-2);
+  }
+
+  .section-heading h2 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.7rem, 3.4vw, 2.4rem); color: var(--navy);
+  }
+
+  .section-heading p.sub {
+    max-width: 52ch; margin: var(--sp-3) auto 0; color: var(--ink-soft); font-size: 0.95rem;
+  }
+  .itinerary-section { padding: var(--sp-7) 0; }
+
+  .itinerary-table-wrap {
+    background: var(--sand);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+    overflow-x: auto;
+  }
+
+  .itinerary-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+
+  .itinerary-table thead th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy);
+    padding: var(--sp-3);
+    border-bottom: 2px solid var(--navy);
+  }
+
+  .itinerary-table tbody tr {
+    background: var(--cream);
+    transition: transform 0.12s ease;
+  }
+
+  .itinerary-table tbody tr:not(:last-child) td {
+    border-bottom: 6px solid var(--sand);
+  }
+
+  .itinerary-table td {
+    padding: var(--sp-3);
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+
+  .time-col {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--coral-deep);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .location-col {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .desc-col { color: var(--ink-soft); line-height: 1.5; }
+
+  .booking-section { padding: var(--sp-7) 0 var(--sp-8); }
+
+  .booking-card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking-card::after {
+    content: "★";
+    position: absolute;
+    right: -20px; top: -30px;
+    font-size: 8rem;
+    color: rgba(251,246,234,0.05);
+  }
+
+  .booking-card h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: var(--sp-1);
+    position: relative;
+  }
+
+  .booking-card p.sub {
+    color: rgba(251,246,234,0.75);
+    font-size: 0.9rem;
+    margin-bottom: var(--sp-5);
+    position: relative;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+    position: relative;
+  }
+
+  .field { display: flex; flex-direction: column; gap: var(--sp-1); }
+  .field.full { grid-column: 1 / -1; }
+
+  .field label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+
+  .field input, .field select {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: var(--sp-3);
+    border-radius: var(--radius);
+    border: 1.5px solid rgba(251,246,234,0.2);
+    background: rgba(251,246,234,0.06);
+    color: var(--cream);
+  }
+
+  .field input::placeholder { color: rgba(251,246,234,0.4); }
+
+  .field input:focus, .field select:focus {
+    background: rgba(251,246,234,0.12);
+    border-color: var(--coral);
+  }
+
+  .field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF6EA' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--sp-3) center;
+    background-size: 16px;
+    padding-right: var(--sp-6);
+  }
+
+  .field select option { color: var(--ink); }
+
+  .form-submit {
+    grid-column: 1 / -1;
+    margin-top: var(--sp-2);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: var(--sp-3) var(--sp-5);
+    border-radius: 999px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-light { background: var(--coral); color: var(--cream); }
+  .btn-light:hover { background: var(--coral-deep); transform: translateY(-2px); }
+
+  .confirmation {
+    display: none;
+    position: relative;
+    background: rgba(62,122,79,0.15);
+    border: 1.5px solid var(--success);
+    border-radius: var(--radius);
+    padding: var(--sp-4);
+    margin-top: var(--sp-5);
+    font-size: 0.9rem;
+  }
+
+  .confirmation.show { display: block; }
+
+  .confirmation h4 {
+    font-family: var(--font-display);
+    color: #8FD4A2;
+    margin-bottom: var(--sp-1);
+  }
+
+  .confirmation p { color: rgba(251,246,234,0.85); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--navy-deep);
+    color: rgba(251,246,234,0.6);
+    text-align: center;
+    padding: var(--sp-5);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .nav-links { font-size: 0.8rem; gap: var(--sp-3); }
+    .form-grid { grid-template-columns: 1fr; }
+    .booking-card { padding: var(--sp-4); }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html">Mumbai <span>Meri Jaan</span><small>Explore the city, the easy way</small></a>
+      <ul class="nav-links">
+         <li><a href="Home.html">Home</a></li>
+        <li><a href="mumbai-metro.html">Metro Map</a></li>
+        <li><a href="mumbai-local-train.html">Local Train Map</a></li>
+        <li><a href="mumbai-buses.html">Bus Routes</a></li>
+        <li><a href="places-to-see.html">Places to See</a></li>
+       
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-eyebrow">Exclusive Package</p>
+      <h1>Book your <span class="accent">Mumbai Darshan</span> tour</h1>
+      <p class="tagline">One full day, eight iconic stops — from the Gateway of India at sunrise to street food on Chowpatty Beach at sunset.</p>
+      <div class="pickup-badge">Pickup time <strong>7:30 AM</strong></div>
+    </div>
+    <div class="necklace-rule" style="margin-top: var(--sp-6);"></div>
+  </header>
+
+  <!-- ============ ITINERARY ============ -->
+  <section class="itinerary-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="kicker">The full day</p>
+        <h2>Your itinerary</h2>
+        <p class="sub">Eight stops, one comfortable pace , plenty of time to actually enjoy each place instead of rushing through it.</p>
+      </div>
+
+      <div class="itinerary-table-wrap">
+        <table class="itinerary-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Location</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time-col">09:00 - 10:30 AM</td>
+              <td class="location-col">Gateway of India &amp; Taj Mahal Palace</td>
+              <td class="desc-col">Start the day at Mumbai's most iconic monument overlooking the Arabian Sea, right next to the historic Taj Mahal Palace Hotel.</td>
+            </tr>
+            <tr>
+              <td class="time-col">10:30 - 11:30 AM</td>
+              <td class="location-col">Colaba Causeway</td>
+              <td class="desc-col">A short walk to this bustling street market — perfect for souvenir shopping and soaking in the energetic street vibe.</td>
+            </tr>
+            <tr>
+              <td class="time-col">11:30 - 01:00 PM</td>
+              <td class="location-col">CSMVS Museum</td>
+              <td class="desc-col">Explore India's rich history and art at the Chhatrapati Shivaji Maharaj Vastu Sangrahalaya, housed in a stunning heritage building.</td>
+            </tr>
+            <tr>
+              <td class="time-col">01:00 - 02:30 PM</td>
+              <td class="location-col">Fort District (Lunch)</td>
+              <td class="desc-col">Authentic Parsi or Irani cuisine at legendary cafes like Britannia &amp; Co. or Cafe Mondegar.</td>
+            </tr>
+            <tr>
+              <td class="time-col">02:30 - 03:30 PM</td>
+              <td class="location-col">CSMT Railway Station</td>
+              <td class="desc-col">Marvel at the Victorian Gothic Revival architecture of this UNESCO World Heritage Site.</td>
+            </tr>
+            <tr>
+              <td class="time-col">03:30 - 05:00 PM</td>
+              <td class="location-col">Siddhivinayak Temple</td>
+              <td class="desc-col">Visit this revered temple dedicated to Lord Ganesha, known for its intricate architecture and spiritual ambiance.</td>
+            </tr>
+            <tr>
+              <td class="time-col">05:30 - 07:00 PM</td>
+              <td class="location-col">Marine Drive</td>
+              <td class="desc-col">Relax on the promenade of the "Queen's Necklace" and watch a spectacular sunset over the Arabian Sea.</td>
+            </tr>
+            <tr>
+              <td class="time-col">07:00 PM onward</td>
+              <td class="location-col">Girgaon Chowpatty</td>
+              <td class="desc-col">End the tour with famous Mumbai street food — pav bhaji and bhel puri — right on the beach.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="steps-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="kicker">Booking</p>
+        <h2>Steps to book your tour</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Fill out the form</h3>
+          <p>Tell us your name, group size, preferred date and how to reach you.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>We confirm your spot</h3>
+          <p>You'll get a personalized booking confirmation by email within a few hours.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Show up at 7:30 AM</h3>
+          <p>We'll handle the rest — just bring comfortable shoes and an appetite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking-section">
+    <div class="wrap">
+      <div class="booking-card">
+        <h2>Reserve your spot</h2>
+        <p class="sub">Fill this out and we'll send a personalized booking confirmation your way.</p>
+
+        <form id="booking-form" class="form-grid" novalidate>
+          <div class="field full">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required>
+          </div>
+
+          <div class="field">
+            <label for="people">Number of people</label>
+            <input type="number" id="people" name="people" min="1" max="20" placeholder="e.g. 2" required>
+          </div>
+
+          <div class="field">
+            <label for="date-select">Preferred date</label>
+            <select id="date-select" name="date" required>
+              <option value="" disabled selected>Choose a date</option>
+              <option value="10th August">10th August</option>
+              <option value="11th August">11th August</option>
+              <option value="13th August">13th August</option>
+              <option value="15th August">15th August</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile number</label>
+            <input type="tel" id="mobile" name="mobile" placeholder=" e.g. +91 98765 43210" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email ID</label>
+            <input type="email" id="email" name="email" placeholder=" e.g. you@example.com" required>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn-light">Confirm booking</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Mumbai Meri Jaan — made with ❤ by Shachee for the city that never sleeps
+  </footer>
+</body>
+</html>
